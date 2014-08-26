@@ -8,10 +8,10 @@ windows请参考 https://docs.docker.com/installation/windows/
 
 MacOS 请参考 https://docs.docker.com/installation/mac/
 
-##拉取quick-server镜像
+##拉取Quick-Server镜像
 
 ```shell
-docker pull cheeray/quick-server
+docker pull chukong/quick-server
 ```
 
 拉取完成之后，通过命令 
@@ -32,7 +32,7 @@ docker run -p 115.28.86.110:9000:9000 -t -i e5d1037 /bin/bash
 
 上面命令的参数*-t* 和 *-i* 会使你运行shell进入到容器内部交互。
 
-##在容器内运行quick-server
+##在容器内运行Quick-Server
 
 执行以下命令：
 
@@ -41,7 +41,7 @@ cd /opt
 ./start_quick_server.sh
 ```
 
-如果要停止运行quick-server，在/opt目录下执行 
+如果要停止运行Quick-Server，在/opt目录下执行 
 ```shell
 ./stop_quick_server.sh
 ```
