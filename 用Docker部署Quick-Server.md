@@ -1,6 +1,6 @@
-# 用docker部署Quick-Server
+# 用Docker部署Quick-Server
 
-##安装docker
+##安装Docker
 
 在ubuntu上安装docker，可以参考 https://docs.docker.com/installation/ubuntulinux/
 
