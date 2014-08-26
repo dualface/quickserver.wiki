@@ -1,7 +1,4 @@
-# Quick-Server(中文)
-## 基于OpenResty的服务器框架
-
----
+#Quick Server安装以及版本信息
 
 ## 最新版本 0.3.5
 
