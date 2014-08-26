@@ -1,12 +1,13 @@
 ##欢迎使用Quick-Server， 这里是Quick-Server中文Wiki!
 
 ###Get Start!
+[关于Quick-Server](https://github.com/dualface/quickserver/wiki/%E5%85%B3%E4%BA%8EQuick-Server)
 
 [从一个例子开始](https://github.com/dualface/quickserver/wiki/%E4%BB%8E%E4%B8%80%E4%B8%AA%E4%BE%8B%E5%AD%90%E5%BC%80%E5%A7%8B)
 
 [Quick-Server的安装以及版本信息](https://github.com/dualface/quickserver/wiki/Quick-Server%E5%AE%89%E8%A3%85%E4%BB%A5%E5%8F%8A%E7%89%88%E6%9C%AC%E4%BF%A1%E6%81%AF)
 
-[关于Quick-Server](https://github.com/dualface/quickserver/wiki/%E5%85%B3%E4%BA%8EQuick-Server)
+[用Docker部署Quick-Server](https://github.com/dualface/quickserver/wiki/%E7%94%A8Docker%E9%83%A8%E7%BD%B2Quick-Server)
 
 ###Quick-Server功能
 
