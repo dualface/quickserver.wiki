@@ -1,3 +1,4 @@
+#关于Quick-Server
 Quick-Server是一个基于OpenResty开发的游戏服务器框架。 
 
 这个项目的特点以及目标是：
