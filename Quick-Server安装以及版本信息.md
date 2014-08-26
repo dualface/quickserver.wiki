@@ -13,7 +13,7 @@
 
 ### 通过Shell脚本安装
 
-1. 从github或者OSChina下载quick-server源码：
+1. 从github或者OSChina下载Quick-Server源码：
    https://github.com/dualface/quickserver.git
    在OSChina有镜像仓库：
    https://git.oschina.net/cheerayhuang/quick-x-server.git
@@ -23,7 +23,7 @@
 
 ### 0.3.5
 
-- 调整了项目的目录结构，使得部署后的quick-server安装目录更加简洁。
+- 调整了项目的目录结构，使得部署后的Quick-Server安装目录更加简洁。
 - 集成了lua-resty-http库，现在可以使用cc.server.http或者cc.server.url来调用这个库了。
 - 修正了一些nginx.conf中的设置。
 
