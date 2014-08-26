@@ -1,4 +1,4 @@
-# 对象存储API
+#Quick Server 对象存储API
 ##API基本JSON格式
 
 都应该是如下的table, 可以方便的转换为json, 其中index和id是可选域。
