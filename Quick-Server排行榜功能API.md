@@ -1,4 +1,4 @@
-#使用Quick-Server全服排行榜
+#Quick Server排行榜功能API
 
 ##介绍
 
