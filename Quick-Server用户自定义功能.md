@@ -10,7 +10,7 @@
 1. 服务器收到/user/codes HTTP请求之后，会根据config.lua（下文介绍）的配置将上传的lua文件部署到正确位置。并返回ok。
 1. 此时用户可以根据自己定义的接口通过HTTP或者websocket协议对接口进行调用了。
 
-## 修改quick-server config文件
+## 修改Quick-Server config文件
 
 config.lua文件的位置位于/opt/quick-x-server/src/server/
 
@@ -76,7 +76,7 @@ return SayAction
 1. 成员函数需要一个参数，来获得请求传入的参数。
 1. 实现具体action的成员函数的函数名必须以Action为后缀，比如上面的SayAction:SayHello **Action** (data)。
 1. action的成员函数名和文件名一样必须第一个字母大写后面小写，然后跟后缀，比如SayAction:SayhelloAction(data)，而不是SayAction:SayHelloAction(data)。
-1. 可以使用quick-server里的第三方库，比如上面代码例子中的json
+1. 可以使用Quick-Server里的第三方库，比如上面代码例子中的json
 1. 可以任意自行添加其他功能函数。
 
 ## 调用/user/codes接口通知服务器
