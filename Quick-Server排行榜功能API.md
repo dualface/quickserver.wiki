@@ -4,30 +4,6 @@
 
 quick-x-server的排行榜服务，是一个基于websocket的服务， 数据交换格式采用标准json。
 
-##从一个例子开始
-
-1. 利用C:\Users\ck01-\Desktop\quick-cocos2d-x-master\samples\websockets\scripts下的WebSockets.lua这个库。
-
-2. 根据调用的api需求创建json格式，并调用lua的json库将其encode为字符串。  
-    ```lua
-    local table = {
-        "action":"RankList.add", 
-        "key": "PlayerName", 
-        "value": "99.5"
-    }
-
-    data = json.encode(table) 
-    ```
-
-3. 利用WebSockets:Send(data, MessageType) 发送请求。
-
-    其中，MessageType = WebSockets.TEXT_MESSAGE。
-    ```lua
-    WebSockets:Send(data, WebSockets.TEXT_MESSAGE)
-    ```
-
-4. 利用回调函数WebSockets:OnMessage(event) 处理返回来的结果。
-
 ##基本JSON结构
 
 基本的json结构为： 
