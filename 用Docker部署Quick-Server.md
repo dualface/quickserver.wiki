@@ -1,4 +1,4 @@
-# 用docker部署quick-server
+# 用docker部署Quick-Server
 
 ##安装docker
 
