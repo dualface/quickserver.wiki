@@ -6,8 +6,10 @@
 
 ### 通过Docker安装
 
-1. 安装dcoker, 请参考 https://www.docker.com/ 。
+1. 安装Docker。关于Docker, 请参考 https://www.docker.com/ 。
 2. 运行命令: *docker pull chukong/quick-server* 。
+
+> 更详细的信息，参考[用Docker部署Quick-Server](https://github.com/dualface/quickserver/wiki/%E7%94%A8docker%E9%83%A8%E7%BD%B2quick-server)
 
 ### 通过Shell脚本安装
 
@@ -43,7 +45,6 @@
 - 在对象存储中支持索引。
 - 基于Redis实现了排行榜功能。
 - 所有的功能接口都基于WebSocket。
-
 
 
 
