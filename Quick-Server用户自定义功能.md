@@ -1,4 +1,4 @@
-#quick-server用户自定义接口功能
+#quick-server用户自定义功能
 
 ## 基本流程和原理
 
