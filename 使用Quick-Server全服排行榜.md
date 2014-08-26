@@ -1,4 +1,4 @@
-#使用quick-x-server全服排行榜
+#使用Quick-Server全服排行榜
 
 ##介绍
 
