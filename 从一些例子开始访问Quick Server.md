@@ -107,3 +107,5 @@ ws.close();
 ```
 
 > 注意，与访问Quick-Server自己的服务相比（排行榜或者对象存储等），使用WebSocket访问用户自定义的服务，json结构中多了**user_def_mod**这一项。用于指定与**uriPrefix**相对应的用户自定义Lua存放目录。这个值在/opt/quick_server/openresty/server/config.lua中配置。
+
+> 更多关于使用Quick-Server用户自定义服务功能的详细信息，可以参考这篇Wiki [Quick Server用户自定义功能](https://github.com/dualface/quickserver/wiki/Quick-Server%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8A%9F%E8%83%BD)
