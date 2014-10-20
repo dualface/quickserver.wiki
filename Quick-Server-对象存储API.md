@@ -35,8 +35,8 @@
 
 ```JSON
 {
-    "error_msg": "error msgs",
-    "error_code": "code_of_this_error"
+    "err_msg": "error msgs",
+    "err_code": "code_of_this_error"
 }
 ```
 
