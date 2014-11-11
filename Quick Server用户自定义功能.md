@@ -6,8 +6,8 @@
 
 1. 用户建立一个git仓库用于保存自定义的lua代码。并且在服务器上有对应的本地仓库。 
 1. 用户依照一些简单的限制，编写自定义接口的lua代码。上传到远程git仓库。
-1. 用户调用/user/codes HTTP接口通知服务器。
-1. 服务器收到/user/codes HTTP请求之后，会根据config.lua（下文介绍）的配置将上传的lua文件部署到正确位置。并返回ok。
+1. 用户调用/_server/user/uploadcodes HTTP接口通知服务器, 或者经过websocket接口，action为"user.uploadcodes"。均不区分大小写。
+1. 服务器收到请求之后，会根据config.lua（下文介绍）的配置将上传的lua文件部署到正确位置。并返回ok。
 1. 此时用户可以根据自己定义的接口通过HTTP或者websocket协议对接口进行调用了。
 
 ## 修改Quick-Server config文件
@@ -26,7 +26,20 @@ config表中有一项 **userDefinedCodes**， 下面有三个可以配置的子�
 
     ```
 则用HTTP访问该接口时，uri为 /http_test1/Say/sayhello, 不区分大小写。
-用WebSocket访问该接口时，**user_def_mod**的内容为“module1”。
+用WebSocket访问该接口时，action中的模块名的内容为“module1”。
+
+这里有一个完整配置的例子：
+
+```lua
+userDefinedCodes = {
+    localRepo = "/home/cheeray/work/user_codes",
+    localDest = "/home/cheeray/work/quick-server/src/server/user_codes",
+    uriPrefix  = {
+        module1 = "http_test1",
+        module2 = "http_test2",
+    },
+},
+```
 
 > NOTE 参数 **uriPrefix** 必须是一个**table**。
 
@@ -87,15 +100,17 @@ return SayAction
 1. 可以使用Quick-Server里的第三方库，比如上面代码例子中的json
 1. 可以任意自行添加其他功能函数。
 
-## 调用/user/codes接口通知服务器
+## 调用uploadcodes接口通知服务器
 
-/user/codes 接口是一个基于HTTP GET方法的接口。必须带一个参数**commit**, 指示要更新至的git 提交id。
+/_server/user/uploadcodes 接口是一个基于HTTP GET方法的接口。必须带一个参数**commit**, 指示要更新至的git 提交id。
 
 一个调用例子如下， 比如自定义的lua文件名是SayAction.lua和HiAction.lua： 
 ```
-curl "http://quick_server_name:8088/user/codes?commit=a068face"
+curl "http://quick_server_name:8088/_Server/user/uploadcodes?commit=a068face"
 ```
 正常部署之后，服务器会返回"ok"。
+
+同样，也可以使用WebSocket接口也可以部署代码。与其他接口使用WebSocket的方式一样，需要"action"域的内容为"user.uploadcodes"。
 
 ## 调用自定义的接口，运行自定义的lua代码
 
