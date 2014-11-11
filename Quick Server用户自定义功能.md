@@ -26,7 +26,7 @@ config表中有一项 **userDefinedCodes**， 下面有三个可以配置的子�
 
     ```
 则用HTTP访问该接口时，uri为 /http_test1/Say/sayhello, 不区分大小写。
-用WebSocket访问该接口时，action中的模块名的内容为“module1”。
+用WebSocket访问该接口时，json中的**user_def_mod**的内容为“module1”。
 
 这里有一个完整配置的例子：
 
