@@ -114,7 +114,7 @@ curl "http://quick_server_name:8088/_Server/user/uploadcodes?commit=a068face"
 
 ## 调用自定义的接口，运行自定义的lua代码
 
-以上面的代码为例。Action类是"SayAction" 其中有一个成员函数为"SayHelloAction", 所以对于websocket来说， action 就是"Say.SayHello"，具体的调用例子和ranklist一样，这里就不复述了。
+以上面的代码为例。Action类是"SayAction" 其中有一个成员函数为"SayHelloAction", 所以对于websocket来说， action 就是"Say.SayHello"，并且加上一个域**user_def_mod**，内容为配置文件中配置的module名字，比如上面配置例子中的module1。具体的调用例子和ranklist一样，这里就不复述了。
 
 对于HTTP来说，调用的url如下：
 ```
