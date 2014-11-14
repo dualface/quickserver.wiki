@@ -18,3 +18,5 @@
 [Quick-Server用户自定义功能](https://github.com/dualface/quickserver/wiki/Quick-Server%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8A%9F%E8%83%BD)
 
 [Quick-Server好友排行榜功能](https://github.com/dualface/quickserver/wiki/Quick-Server%E5%A5%BD%E5%8F%8B%E6%8E%92%E8%A1%8C%E6%A6%9C%E5%8A%9F%E8%83%BDAPI)
+
+[Quick-Server简单聊天室功能](https://github.com/dualface/quickserver/wiki/Quick-Server%E7%AE%80%E5%8D%95%E8%81%8A%E5%A4%A9%E5%AE%A4%E5%8A%9F%E8%83%BD)
