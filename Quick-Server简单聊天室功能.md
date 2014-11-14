@@ -27,26 +27,26 @@ Quick Server简单聊天室功能是基于redis进行消息记录同步而实现
 - user ：用户聊天时的用户名，即昵称。
 - content ： 用户发送的聊天内容。
 
-
 Json示例： 
 
 ```JSON
 {
-    "user": "hqy",
-    "content": "hello world!", 
+    "user": "xiao_ming",
+    "content": "hello", 
     "action": "chat.broadCast", 
-    "session_id" : "d6dd0b41948fbe1b4b27c89974ddf15b"
 }
 ```
 
 Http uri 示例：
 
 ```
-app=mygame&source=sina_weibo&access_token=xxxxx&id=1234567890&score=1000&playlevel=10
+user=xiao_ming&content=hello
 ```
 
 返回值示例
 
 ```json
-{"ok": 1}
+{"contents":["xiao_hong:hi","xiao_ming:hello"]}
 ```
+
+可以看到返回值，不仅会返回当前发送的消息，也会把之前的消息记录返回回来。所以正如前面所说的，客户端在使用这个接口的时候，不仅仅是要在发送消息的时候使用，而且还需要把该接口当作"heartbeat"使用，以保持消息的刷新。
