@@ -33,6 +33,7 @@ quick-x-server的排行榜服务，是一个基于websocket的服务， 数据�
 ##排行榜API
 
 **所有的api都有"ranklist"这个参数来指明需要对哪个ranklist作操作，下面没有列出**。
+**所有需要session_id的操作，调用/_server/user/login获取session_id。 session_id中包含了用户名信息。**
 
 ###RankList.Count 
 * 获取排行榜的大小（排行榜的玩家总数）
@@ -58,8 +59,8 @@ quick-x-server的排行榜服务，是一个基于websocket的服务， 数据�
 ```json
 {
     "action":"RankList.Add", 
-    "key": "xxxx",  // 玩家ID
-    "value": "xxxx"   // 玩家分数
+    "session_id": "xxxx",
+    "value": "xxxx"   
 }
 ```
 
@@ -76,7 +77,7 @@ quick-x-server的排行榜服务，是一个基于websocket的服务， 数据�
 ```json
 {
     "action":"RankList.Remove", 
-    "key": "xxxx"   // 玩家ID
+    "session_id": "xxxx"
 }
 ```
 * Response json 
@@ -91,7 +92,7 @@ quick-x-server的排行榜服务，是一个基于websocket的服务， 数据�
 ```json
 {
     "action":"RankList.Score", 
-    "key": "xxxx"   // 玩家ID
+    "session_id": "xxxx"
 }
 ```
 * Response json 
@@ -126,7 +127,7 @@ quick-x-server的排行榜服务，是一个基于websocket的服务， 数据�
 ```json
 {
     "action":"RankList.GetRank", 
-    "key": "xxxx"   // 玩家ID
+    "session_id": "xxxx"
 }
 ```
 * Response json 
@@ -142,7 +143,7 @@ quick-x-server的排行榜服务，是一个基于websocket的服务， 数据�
 ```json
 {
     "action":"RankList.GetRevRank", 
-    "key": "xxxx"   // 玩家ID
+    "session_id": "xxxx"
 }
 ```
 * Response json 
