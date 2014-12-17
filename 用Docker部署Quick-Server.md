@@ -8,6 +8,8 @@ windows请参考 https://docs.docker.com/installation/windows/
 
 MacOS 请参考 https://docs.docker.com/installation/mac/
 
+> **注意** 强烈建议您在Linux环境配置Docker环境。对于Windows以及Mac OS操作系统，Docker是利用虚拟机(vm)进行支持的。
+
 ##拉取Quick-Server镜像
 
 ```shell
@@ -29,8 +31,8 @@ docker images
 docker run -p 115.28.86.110:9000:9000 -t -i e5d1037 /bin/bash
 ```
 这样就把容器内的端口9000与云主机的端口9000绑定起来，当有外部请求访问9000端口的时候，容器内运行的服务会在9000端口收到请求。
-
 上面命令的参数*-t* 和 *-i* 会使你运行shell进入到容器内部交互。
+> **注意** 更多细节可以使用 *docker run --help* 命令查看。
 
 ##在容器内运行Quick-Server
 
