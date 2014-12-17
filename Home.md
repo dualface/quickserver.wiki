@@ -11,7 +11,7 @@
 
 ###Quick-Server功能
 
-下列功能接口在访问的时候都需要带上session_id，用于客户端校验。获取session_id请参考：
+> **注意** 下列功能接口在访问的时候都需要带上session_id，用于客户端校验。获取session_id请参考：
 [Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
 
 [Quick-Server对象存储API](https://github.com/dualface/quickserver/wiki/Quick-Server-%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8API)
