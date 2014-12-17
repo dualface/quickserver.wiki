@@ -31,10 +31,19 @@
 
 ### 通过HTTP访问Quick-Server自带的服务
 
-利用curl，命令如下：
+再访问任何一个服务之前，需要获取一个session_id。
+
+> **注意** 更详细的获取session_id的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
+
+利用curl， 命令如下：
+```
+curl -H 'Content-Type: application/json' -d '{"id":"a_name"}' http://your_host_address:8088/_Server/user/session
+```
+
+然后利用得到的session_id访问hello服务，curl命令如下：
 
 ```
-curl -H 'Content-Type: application/json' -d '{"name":"a_name"}' http://your_host_address:8088/_Server/Say/Sayhello
+curl -H 'Content-Type: application/json' -d '{"name":"a_name", "session_id" :"xxxx"}' http://your_host_address:8088/_Server/Say/Sayhello
 ```
 
 会看到服务器返回结果: 
