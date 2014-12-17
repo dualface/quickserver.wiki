@@ -1,4 +1,4 @@
-#Quick Server用户部署运行自定义代码
+#Quick Server用户部署并运行自定义代码
 
 ## 基本流程和原理
 
