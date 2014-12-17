@@ -29,7 +29,7 @@
 
 ## 利用HTTP和WebSocket访问Quick-Server的服务
 
-- 通过HTTP访问Quick-Server自带的服务
+### 通过HTTP访问Quick-Server自带的服务
 
 利用curl，命令如下：
 
@@ -48,8 +48,7 @@ curl -H 'Content-Type: application/json' -d '{"name":"a_name"}' http://your_host
 ```
 http://host-address:port/_Server/AcationModulueName/ActionName
 ```
-
-- 通过WebSocket访问Quick-Server的服务
+### 通过WebSocket访问Quick-Server的服务
 
 对于WebSocket，访问可以参考下面的 javascript代码片段，写一个小例子：
 ```javascript
@@ -80,7 +79,7 @@ ws.close();
 curl "http://cheeray-aliyun:8088/user/codes?commit=249b6"
 ```
 
-- 通过HTTP访问用户自定义的服务
+### 通过HTTP访问用户自定义的服务
 
 ```shell
 curl -d 'name=a_name' http://cheeray-aliyun:8088/http_test1/Say/SayHello
