@@ -65,6 +65,7 @@ ws = new WebSocket('ws://your_host_address:8088/test')
 
 var data = {
          "_msgid": msg_id, 
+         "session_id": "xxxx",
          "action": "say.sayhelLO", 
          "name": "a_name"                                                                                           
     }
@@ -74,46 +75,9 @@ ws.send(jsonData);
 ws.close();
 
 ```
+其中*_msgid*可以是一个任意整数，主要用于客户标识socket通信中的来回消息。Quick-Server在返回对应的请求的时候，会添加同样的*_msgid*。
 
 一样会看到服务器返回结果: 
 ```JSON
 {"hi_in_server":"a_name"}
 ```
-
-## 利用HTTP和WebSocket访问上传至Quick-Server的用户自定义服务
-
-- 首先调用Quick-Server提供的HTTP接口/user/codes上传用户写好的Lua代码。commit参数指定了git 提交的sha1 code。
-
-```shell
-curl "http://cheeray-aliyun:8088/user/codes?commit=249b6"
-```
-
-### 通过HTTP访问用户自定义的服务
-
-```shell
-curl -d 'name=a_name' http://cheeray-aliyun:8088/http_test1/Say/SayHello
-```
-> **注意** 上面使用的 **http_test1** 是在配置文件/opt/quick_server/openresty/server/config.lua配置的**uriPrefix** 。
-
-- 通过WebSocket访问用户自定义的服务
-
-自定义的用户服务，一样可以使用WebSocket访问，参考下面的javascript写的小例子：
-
-```javascript
-ws = new WebSocket('ws://your_host_address:8088/test')
-
-var data = {
-         "_msgid": msg_id, 
-         "action": "say.sayhelLO", 
-         "user_def_mod": "module1",
-         "name": "a_name"                                                                                           
-    }
-var jsonData = JSON.stringify(data);
-ws.send(jsonData);
-
-ws.close();
-```
-
-> **注意** 与访问Quick-Server自己的服务相比（排行榜或者对象存储等），使用WebSocket访问用户自定义的服务，json结构中多了**user_def_mod**这一项。用于指定与**uriPrefix**相对应的用户自定义Lua存放目录。这个值在/opt/quick_server/openresty/server/config.lua中配置。
-
-> 更多关于使用Quick-Server用户自定义服务功能的详细信息，可以参考这篇Wiki [Quick Server用户自定义功能](https://github.com/dualface/quickserver/wiki/Quick-Server%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8A%9F%E8%83%BD)
