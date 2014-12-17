@@ -24,7 +24,7 @@
 
 5. 此时服务器部署完成，并且已经在你的主机的端口8088监听了。
 
-> 更多详细的信息，可以参考[用Docker部署Quick-Server](https://github.com/dualface/quickserver/wiki/%E7%94%A8Docker%E9%83%A8%E7%BD%B2Quick-Server) 
+> **注意** 更多详细的信息，可以参考[用Docker部署Quick-Server](https://github.com/dualface/quickserver/wiki/%E7%94%A8Docker%E9%83%A8%E7%BD%B2Quick-Server) 
 
 
 ## 利用HTTP和WebSocket访问Quick-Server的服务
@@ -43,7 +43,7 @@ curl -H 'Content-Type: application/json' -d '{"name":"a_name"}' http://your_host
 {"hi_in_server":"a_name"}
 ```
 
-> 注意上面用curl访问的http链接中的 **_Server**， 当你使用HTTP协议访问Quick-Server自带的服务，比如排行榜和对象存储，**_Server** 是在uri中是必须的保留字, 不分大小写。具体格式为：
+> **注意** 上面用curl访问的http链接中的 **_Server**， 当你使用HTTP协议访问Quick-Server自带的服务，比如排行榜和对象存储，**_Server** 是在uri中是必须的保留字, 不分大小写。具体格式为：
 
 ```
 http://host-address:port/_Server/AcationModulueName/ActionName
@@ -85,7 +85,7 @@ curl "http://cheeray-aliyun:8088/user/codes?commit=249b6"
 ```shell
 curl -d 'name=a_name' http://cheeray-aliyun:8088/http_test1/Say/SayHello
 ```
-> 注意上面使用的 **http_test1** 是在配置文件/opt/quick_server/openresty/server/config.lua配置的**uriPrefix** 。
+> **注意** 上面使用的 **http_test1** 是在配置文件/opt/quick_server/openresty/server/config.lua配置的**uriPrefix** 。
 
 - 通过WebSocket访问用户自定义的服务
 
@@ -106,6 +106,6 @@ ws.send(jsonData);
 ws.close();
 ```
 
-> 注意，与访问Quick-Server自己的服务相比（排行榜或者对象存储等），使用WebSocket访问用户自定义的服务，json结构中多了**user_def_mod**这一项。用于指定与**uriPrefix**相对应的用户自定义Lua存放目录。这个值在/opt/quick_server/openresty/server/config.lua中配置。
+> **注意** 与访问Quick-Server自己的服务相比（排行榜或者对象存储等），使用WebSocket访问用户自定义的服务，json结构中多了**user_def_mod**这一项。用于指定与**uriPrefix**相对应的用户自定义Lua存放目录。这个值在/opt/quick_server/openresty/server/config.lua中配置。
 
 > 更多关于使用Quick-Server用户自定义服务功能的详细信息，可以参考这篇Wiki [Quick Server用户自定义功能](https://github.com/dualface/quickserver/wiki/Quick-Server%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8A%9F%E8%83%BD)
