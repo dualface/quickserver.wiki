@@ -12,7 +12,7 @@
 3. 建立一个容器，并运行这个镜像。将它的8088端口映射到主机的8088端口。参数*-p*是将一个运行容器的端口与主机端口绑定。参数*-i*是以交互方式运行容器，参数*-t*一般与*-i*一起使用，以终端方式登录容器。更多关于Docker的介绍和使用请参考 [Docker文档](http://docker-doc.readthedocs.org/zh_CN/latest/index.html) 。
 
     ```shell
-    docker run -p your_host_address:9000:9000 -t -i e5d1037 /bin/bash
+    docker run -p your_host_address:8088:8088 -t -i e5d1037 /bin/bash
     ```
 
 4. 在容器里切换到/opt目录，运行脚本**start_quick_server.sh**。
