@@ -21,5 +21,5 @@
 
 [Quick-Server简单聊天室功能](https://github.com/dualface/quickserver/wiki/Quick-Server%E7%AE%80%E5%8D%95%E8%81%8A%E5%A4%A9%E5%AE%A4%E5%8A%9F%E8%83%BD)
 
-> **注意** 下列功能接口在访问的时候都需要带上session_id，用于客户端校验。获取session_id请参考：
+> **注意** 上述功能接口在访问的时候都需要带上session_id，用于客户端校验。获取session_id请参考：
 [Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
