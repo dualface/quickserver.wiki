@@ -1,4 +1,4 @@
-#Quick-Server用户自定义功能
+#Quick Server用户部署运行自定义代码
 
 ## 基本流程和原理
 
@@ -102,6 +102,9 @@ return SayAction
 
 ## 调用uploadcodes接口通知服务器
 
+> *注意* 下面的所有接口调用都需要session_id, 为了简便，下面的curl例子都省略了这个参数。获取session_id请参考：
+[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
+
 /_server/user/uploadcodes 接口是一个基于HTTP GET方法的接口。必须带一个参数**commit**, 指示要更新至的git 提交id。
 
 一个调用例子如下， 比如自定义的lua文件名是SayAction.lua和HiAction.lua： 
@@ -152,3 +155,5 @@ curl -H 'Content-Type: application/json' -d '{"name":"a_name"}' http://localhost
 ```JSON
 {"hi": "a_name"}
 ```
+
+> **注意** 您也可以使用Quick-Server源码目录下的/test/user_def_code/test.sh直接进行测试。在测试之前，请使用/test/user_login/test.sh获取session_id并修改。
