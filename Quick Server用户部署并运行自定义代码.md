@@ -4,7 +4,10 @@
 
 该功能的基本流程如下：
 
-1. 用户建立一个git仓库用于保存自定义的lua代码。并且在服务器上有对应的本地仓库。 
+1. 用户建立一个git仓库用于保存自定义的lua代码。并且在服务器上有对应的本地仓库。
+
+    > **注意** 服务器上的git仓库目录，请用chmod命令保持other用户有写权限： *chmod o+w -R git_repo_dir*.
+
 1. 用户依照一些简单的限制，编写自定义接口的lua代码。上传到远程git仓库。
 1. 用户调用/_server/user/uploadcodes HTTP接口通知服务器, 或者经过websocket接口，action为"user.uploadcodes"。均不区分大小写。
 1. 服务器收到请求之后，会根据config.lua（下文介绍）的配置将上传的lua文件部署到正确位置。并返回ok。
