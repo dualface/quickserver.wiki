@@ -111,3 +111,23 @@ sh ./local_test.sh
 ```
 
 ###2.用WebSocket的方式调用Quick-Server接口
+
+与使用HTTP方式访问一样，需要先得到一个**session_id**，参见上面的说明。
+
+> **注意** 更详细的获取session_id的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
+
+接下来一样进入test目录下的**helloworld/**目录：
+```shell
+cd helloworld
+```
+
+WebSocket的方式，采用**json**作为数据交换协议。采用js写的一个简单程序作为客户端。打开文件**local_test.html**，可以看到json格式的数据结构如下： 
+```json
+{
+        "_msgid": msg_id, 
+        "action": "HelloWorld.sayhello", 
+        "name" : "earth",
+        "session_id": "3b2eb52af36f6d06b2f6aeb5e416875c"
+}
+```
+
