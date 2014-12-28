@@ -14,16 +14,17 @@
 ### 通过Shell脚本安装
 
 1. 从github或者OSChina下载Quick-Server源码：
-   https://github.com/dualface/quickserver.git
-   在OSChina有镜像仓库：
-   https://git.oschina.net/cheerayhuang/quick-x-server.git
+   - github:
+       https://github.com/dualface/quickserver.git
+   - 在OSChina有镜像仓库：
+       https://git.oschina.net/cheerayhuang/quick-x-server.git
 2. 在源码根目录下运行脚本 **install_ubuntu.sh**。
 
 > **注意** 采用脚本安装方式，请自行在Ubuntu环境下安装MySql。
 
 > **注意** 该脚本依赖于dpkg包管理，目前只支持Ubuntu环境，理论支持Debian，未作测试。
 
-> **注意** 
+> **注意** 更加详细的内容请参考: [在Linux下通过脚本安装Quick Server](https://github.com/dualface/quickserver/wiki/%E5%9C%A8Linux%E4%B8%8B%E9%80%9A%E8%BF%87%E8%84%9A%E6%9C%AC%E5%AE%89%E8%A3%85Quick-Server)
 
 ## 版本日志
 
