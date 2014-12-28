@@ -48,55 +48,68 @@ cd /opt
 ./stop_quick_server.sh
 ```
 
-## 通过HTTP访问Quick-Server自带的服务
+##Hello World
 
-再访问任何一个服务之前，需要获取一个session_id。
+这里将采用两种方式运行一个小的示例，让Quick-Server响应**hello_world**请求。
+
+###1.用HTTP协议调用Quick-Server接口
+首先用户可以返回Quick-Server的源代码目录，实现一个简单的hellowrold。
+
+进入 *test/*目录：
+```shell
+cd test/
+```
+
+访问**session**功能接口，获得一个**session_id**：
+```shell
+sh ./user_login/local_test.sh
+```
 
 > **注意** 更详细的获取session_id的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
 
-利用curl， 命令如下：
-```
-curl -H 'Content-Type: application/json' -d '{"id":"a_name"}' http://your_host_address:8088/_Server/user/session
-```
-
-然后利用得到的session_id访问hello服务，curl命令如下：
-
-```
-curl -H 'Content-Type: application/json' -d '{"name":"a_name", "session_id" :"xxxx"}' http://your_host_address:8088/_Server/Say/Sayhello
+接下来进入test目录下的**helloworld/**目录：
+```shell
+cd helloworld
 ```
 
-会看到服务器返回结果: 
 
-```JSON
-{"hi_in_server":"a_name"}
+修改一下helloworld目录下的local_teest.sh的脚本，用上面得到的**session_id**替换脚本中curl 发送的http请求参数里的**session_id**,然后执行:
+```shell
+sh ./local_test.sh
 ```
 
-> **注意** 上面用curl访问的http链接中的 **_Server**， 当你使用HTTP协议访问Quick-Server自带的服务，比如排行榜和对象存储，**_Server** 是在uri中是必须的保留字, 不分大小写。具体格式为：
+> **注意** 这个简单的测试脚本只包含一条curl语句，实际是访问了Quick-Server的**_server/helloword/sayhello**接口。
 
+应该就可以看到json形式的返回结果：
+```json
+{"hello_world":"earth"}
 ```
-http://host-address:port/_Server/AcationModulueName/ActionName
+
+###2.用WebSocket的方式调用Quick-Server接口
+
+与使用HTTP方式访问一样，需要先得到一个**session_id**，参见上面的说明。
+
+> **注意** 更详细的获取session_id的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
+
+接下来一样进入test目录下的**helloworld/**目录：
+```shell
+cd helloworld
 ```
-## 通过WebSocket访问Quick-Server的服务
 
-对于WebSocket，访问可以参考下面的 javascript代码片段，写一个小例子：
-```javascript
-ws = new WebSocket('ws://your_host_address:8088/test')
-
-var data = {
-         "_msgid": msg_id, 
-         "session_id": "xxxx",
-         "action": "say.sayhelLO", 
-         "name": "a_name"                                                                                           
-    }
-var jsonData = JSON.stringify(data);
-ws.send(jsonData);
-
-ws.close();
-
+WebSocket的方式，采用**json**作为数据交换协议。采用js写的一个简单程序作为客户端。打开文件**local_test.html**，可以看到json格式的数据结构如下： 
+```json
+{
+        "action": "HelloWorld.sayhello", 
+        "name" : "earth",
+        "session_id": "3b2eb52af36f6d06b2f6aeb5e416875c"
+}
 ```
-其中*_msgid*可以是一个任意整数，主要用于客户标识socket通信中的来回消息。Quick-Server在返回对应的请求的时候，会添加同样的*_msgid*。
 
-一样会看到服务器返回结果: 
-```JSON
-{"hi_in_server":"a_name"}
+> **注意** 与HTTP利用**uri**进行接口的路由与定位不同，在这里，Quick-Server是利用了WebSocket的json格式的数据包中的一个字段**action**来进行接口的路由与定位的。
+
+> **注意** WebSocket的封包格式当然也可以是除了**json**之外的其他格式，现在Quick-Server只支持**json**。
+
+然后可以使用一个浏览器打开**local_test.html**文件，点击SayHello按钮。一样可以看到Quick-Server返回的结果：
+```json
+{"hello_world":"earth"}
 ```
