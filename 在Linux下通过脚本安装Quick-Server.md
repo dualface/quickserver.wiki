@@ -75,7 +75,10 @@ sudo ./start_quick_server.sh
 
 ##Hello World
 
-接下来用户可以返回Quick-Server的源代码目录，实现一个简单的hellowrold。
+这里将采用两种方式运行一个小的示例，让Quick-Server响应**hello_world**请求。
+
+###1.用HTTP协议调用Quick-Server接口
+首先用户可以返回Quick-Server的源代码目录，实现一个简单的hellowrold。
 
 进入 *test/*目录：
 ```shell
@@ -89,17 +92,22 @@ sh ./user_login/local_test.sh
 
 > **注意** 更详细的获取session_id的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
 
-进入test目录下的**helloworld/**目录：
+接下来进入test目录下的**helloworld/**目录：
 ```shell
 cd helloworld
 ```
 
-修改一下helloworld目录下的local_teest.sh的脚本，用上面得到的**session_id**替换脚本中curl 参数里的**session_id**,然后执行:
+
+修改一下helloworld目录下的local_teest.sh的脚本，用上面得到的**session_id**替换脚本中curl 发送的http请求参数里的**session_id**,然后执行:
 ```shell
 sh ./local_test.sh
 ```
 
-应该可以看到json形式的返回结果：
+> **注意** 这个简单的测试脚本只包含一条curl语句，实际是访问了Quick-Server的**_server/helloword/sayhello**接口。
+
+应该就可以看到json形式的返回结果：
 ```json
 {"hello_world":"earth"}
 ```
+
+###2.用WebSocket的方式调用Quick-Server接口
