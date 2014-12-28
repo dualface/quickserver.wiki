@@ -124,10 +124,17 @@ cd helloworld
 WebSocket的方式，采用**json**作为数据交换协议。采用js写的一个简单程序作为客户端。打开文件**local_test.html**，可以看到json格式的数据结构如下： 
 ```json
 {
-        "_msgid": msg_id, 
         "action": "HelloWorld.sayhello", 
         "name" : "earth",
         "session_id": "3b2eb52af36f6d06b2f6aeb5e416875c"
 }
 ```
 
+> **注意** 与HTTP利用**uri**进行接口的路由与定位不同，在这里，Quick-Server是利用了WebSocket的json格式的数据包中的一个字段**action**来进行接口的路由与定位的。
+
+> **注意** WebSocket的封包格式当然也可以是除了**json**之外的其他格式，现在Quick-Server只支持**json**。
+
+然后可以使用一个浏览器打开**local_test.html**文件，点击SayHello按钮。一样可以看到Quick-Server返回的结果：
+```json
+{"hello_world":"earth"}
+```
