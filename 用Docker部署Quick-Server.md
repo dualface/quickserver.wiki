@@ -47,3 +47,56 @@ cd /opt
 ```shell
 ./stop_quick_server.sh
 ```
+
+## 通过HTTP访问Quick-Server自带的服务
+
+再访问任何一个服务之前，需要获取一个session_id。
+
+> **注意** 更详细的获取session_id的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
+
+利用curl， 命令如下：
+```
+curl -H 'Content-Type: application/json' -d '{"id":"a_name"}' http://your_host_address:8088/_Server/user/session
+```
+
+然后利用得到的session_id访问hello服务，curl命令如下：
+
+```
+curl -H 'Content-Type: application/json' -d '{"name":"a_name", "session_id" :"xxxx"}' http://your_host_address:8088/_Server/Say/Sayhello
+```
+
+会看到服务器返回结果: 
+
+```JSON
+{"hi_in_server":"a_name"}
+```
+
+> **注意** 上面用curl访问的http链接中的 **_Server**， 当你使用HTTP协议访问Quick-Server自带的服务，比如排行榜和对象存储，**_Server** 是在uri中是必须的保留字, 不分大小写。具体格式为：
+
+```
+http://host-address:port/_Server/AcationModulueName/ActionName
+```
+## 通过WebSocket访问Quick-Server的服务
+
+对于WebSocket，访问可以参考下面的 javascript代码片段，写一个小例子：
+```javascript
+ws = new WebSocket('ws://your_host_address:8088/test')
+
+var data = {
+         "_msgid": msg_id, 
+         "session_id": "xxxx",
+         "action": "say.sayhelLO", 
+         "name": "a_name"                                                                                           
+    }
+var jsonData = JSON.stringify(data);
+ws.send(jsonData);
+
+ws.close();
+
+```
+其中*_msgid*可以是一个任意整数，主要用于客户标识socket通信中的来回消息。Quick-Server在返回对应的请求的时候，会添加同样的*_msgid*。
+
+一样会看到服务器返回结果: 
+```JSON
+{"hi_in_server":"a_name"}
+```
