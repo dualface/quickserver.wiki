@@ -87,6 +87,8 @@ cd test/
 sh ./user_login/local_test.sh
 ```
 
+> **注意** 更详细的获取session_id的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
+
 进入test目录下的**helloworld/**目录：
 ```shell
 cd helloworld
