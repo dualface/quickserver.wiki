@@ -42,6 +42,10 @@
     - 给框架增加了一些方法，"load"，"bind"等等，用于支持载入插件。
     - 提供了两个插件的例子："RanklistAction"和"ChatAction"。
     - 提供了简单的测试，可以让用户测试并且了解如何使用插件。
+- 完善了"Helloworld"的Demo。
+    - 包含了一个"SayHello"方法用于显示"helloworld earth"。
+    - 增加两个方法用于调用插件，简单展示如何利用插件机制来完成代码逻辑。
+    - 在"/test"下的客户端脚本支持WebSocket以及Html两种协议访问demo。
 - 删除了install_mac.sh脚本，mac环境下的安装将在后续的版本支持。
 - 其他改动：
     - 更新了 Quick-Server wiki。
@@ -126,6 +130,5 @@
 - 在对象存储中支持索引。
 - 基于Redis实现了排行榜功能。
 - 所有的功能接口都基于WebSocket。
-
 
 
