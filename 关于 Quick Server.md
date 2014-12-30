@@ -6,7 +6,7 @@ Quick Server 为开发者提供一个稳定可靠，可伸缩的服务端架构�
 
 -   稳定可靠、经过验证的高性能游戏服务端架构
 
-    基于 OpenResty 和 LuaJIT 架构，得到了包括 [CloudFlare 等大型机构的应用](http://blog.cloudflare.com/pushing-nginx-to-its-limit-with-lua/)，无论是稳定性还是性能都得到了验证。
+    基于 [OpenResty](http://openresty.org/) 和 [LuaJIT](http://luajit.org/) 架构，得到了包括 [CloudFlare 等大型机构的应用](http://blog.cloudflare.com/pushing-nginx-to-its-limit-with-lua/)，无论是稳定性还是性能都得到了验证。
 
     Quick Server 在 OpenResty 之上封装了一个 Lua Server Framework，为开发者创建游戏服务端功能提供了一个容易学习、容易扩展的基础架构。
 
