@@ -1,26 +1,26 @@
-## 欢迎使用Quick-Server， 这里是Quick-Server中文Wiki!
+## 欢迎使用Quick Server， 这里是Quick Server中文Wiki!
 
 ### Get Started!
 
 [[关于 Quick Server]]
 
-[[Quick Server的安装以及版本信息]]
+[[Quick Server 安装以及版本信息]]
 
-[[用Docker部署Quick-Server]]
+[[用Docker部署Quick Server]]
 
 [[在Linux下通过脚本安装Quick Server]]
 
-### Quick-Server功能
+### Quick Server 功能
 
-[[Quick Server对象存储API]]
+[[Quick Server 对象存储API]]
 
-[[Quick Server排行榜功能API]]
+[[Quick Server 排行榜功能API]]
 
-[[Quick Server用户部署并运行自定义代码]]
+[[Quick Server 用户部署并运行自定义代码]]
 
-[[Quick Server好友排行榜功能]]
+[[Quick Server 好友排行榜功能]]
 
 [[Quick Server简单聊天室功能]]
 
 > **注意** 上述功能接口在访问的时候都需要带上session_id，用于客户端校验。获取session_id请参考：
-[[Quick Server获取session_id]]
+[[Quick Server 获取session_id]]
