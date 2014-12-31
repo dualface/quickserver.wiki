@@ -1,4 +1,4 @@
-#Quick Server排行榜功能API
+#Quick Server排行榜功能
 
 ##介绍
 
