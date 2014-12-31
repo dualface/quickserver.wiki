@@ -23,4 +23,4 @@
 [[Quick Server 简单聊天室功能]]
 
 > **注意** 上述功能接口在访问的时候都需要带上session_id，用于客户端校验。获取session_id请参考：
-[[Quick Server 获取session_id]]
+[[Quick Server 获取 session_id]]
