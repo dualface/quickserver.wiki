@@ -1,30 +1,31 @@
-#Quick Server安装以及版本信息
+# Quick Server 安装以及版本信息
 
 ## 最新版本 0.4.0
 
 ## 安装
 
-### 通过Docker安装
+### 通过 Docker 安装
 
-1. 安装Docker。关于Docker, 请参考 https://www.docker.com/ 。
-2. 运行命令: *docker pull chukong/quick-server* 。
+1.  安装 `Docker`。关于 `Docker`, 请参考 https://www.docker.com/ 。
+2.  运行命令: `docker pull chukong/quick-server`。
 
 > **注意** 更详细的信息，参考[用Docker部署Quick-Server](https://github.com/dualface/quickserver/wiki/%E7%94%A8docker%E9%83%A8%E7%BD%B2quick-server)
 
 ### 通过Shell脚本安装
 
-1. 从github或者OSChina下载Quick-Server源码：
-   - github:
-       https://github.com/dualface/quickserver.git
-   - 在OSChina有镜像仓库：
-       https://git.oschina.net/cheerayhuang/quick-x-server.git
-2. 在源码根目录下运行脚本 **install_ubuntu.sh**。
+1.  从github或者OSChina下载Quick-Server源码：
+    -   github 仓库:
+        https://github.com/dualface/quickserver.git
+    -   OSChina 镜像仓库：
+        https://git.oschina.net/cheerayhuang/quick-x-server.git
 
-> **注意** 采用脚本安装方式，请自行在Ubuntu环境下安装MySql。
+2.  在源码根目录下运行脚本 **install_ubuntu.sh**。
 
-> **注意** 该脚本依赖于dpkg包管理，目前只支持Ubuntu环境，理论支持Debian，未作测试。
+> **注意** 采用脚本安装方式，请自行在 `Ubuntu` 环境下安装 `MySql`。
 
-> **注意** 更加详细的内容请参考: [在Linux下通过脚本安装Quick Server](https://github.com/dualface/quickserver/wiki/%E5%9C%A8Linux%E4%B8%8B%E9%80%9A%E8%BF%87%E8%84%9A%E6%9C%AC%E5%AE%89%E8%A3%85Quick-Server)
+> **注意** 该脚本依赖于dpkg包管理，目前只支持 Ubuntu 环境，理论支持Debian，未作测试。
+
+> **注意** 更加详细的内容请参考: [[在Linux下通过脚本安装 Quick Server]]
 
 ## 版本日志
 
