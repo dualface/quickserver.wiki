@@ -6,9 +6,9 @@
 
 [[Quick Server 安装以及版本信息]]
 
-[[用Docker部署Quick Server]]
+[[用 Docker 部署 Quick Server]]
 
-[[在Linux下通过脚本安装Quick Server]]
+[[在 Linux 下通过脚本安装 Quick Server]]
 
 ### Quick Server 功能
 
