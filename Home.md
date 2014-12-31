@@ -1,7 +1,8 @@
 ##欢迎使用Quick-Server， 这里是Quick-Server中文Wiki!
 
 ###Get Started!
-[关于Quick-Server](https://github.com/dualface/quickserver/wiki/%E5%85%B3%E4%BA%8EQuick-Server)
+
+<关于 Quick Server>
 
 [Quick-Server的安装以及版本信息](https://github.com/dualface/quickserver/wiki/Quick-Server%E5%AE%89%E8%A3%85%E4%BB%A5%E5%8F%8A%E7%89%88%E6%9C%AC%E4%BF%A1%E6%81%AF)
 
