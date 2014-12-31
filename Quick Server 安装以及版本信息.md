@@ -11,7 +11,7 @@
 
 > **注意** 更详细的信息，参考[[用 Docker 部署 Quick Server]]
 
-### 通过Shell脚本安装
+### 通过 Shell 脚本安装
 
 1.  从 github 或者 OSChina 下载 Quick Server 源码：
     -   github 仓库:
@@ -23,7 +23,7 @@
 
 > **注意** 采用脚本安装方式，请自行在 `Linux` 环境下安装 `MySql`。
 
-> **注意** 该脚本依赖于 `dpkg` 包管理或者 `yum` 包管理，目前只支持 `Ubuntu` 以及 `CentOS` 环境。由于 `Debian`也是采用 `dpkg` 包管理，理论支持 `Debian`，未作测试。
+> **注意** 该脚本依赖于 `dpkg` 包管理或者 `yum` 包管理，目前只支持 `Ubuntu` 以及 `CentOS` 环境。由于 `Debian` 也是采用 `dpkg` 包管理，理论支持 `Debian`，未作测试。
 > **注意** 更加详细的内容请参考: [[在 Linux 下通过脚本安装 Quick Server]]
 
 ## 版本日志
@@ -45,7 +45,7 @@
 -   完善了 `Helloworld` 的 Demo。
     -   包含了一个 `SayHello` 方法用于显示 `{"hello_world": "earth"}` 。
     -   增加两个方法用于调用插件，简单展示如何利用插件机制来完成代码逻辑。
-    -   在 `/test` 下的客户端脚本支持 WebSocket 以及 Http 两种协议访问 demo 。
+    -   在 `/test` 下的客户端脚本支持 WebSocket 以及 HTTP 两种协议访问 demo 。
 -   删除了 `install_mac.sh` 脚本， mac 环境下的安装将在后续的版本支持。
 -   其他改动：
     -   更新了 Quick Server wiki。
@@ -84,13 +84,13 @@
 
 ### 0.3.7
 -   实现用户登录功能，与 cocoachina 网站平台对接。
--   加入了 Session ID 验证机制，每一次http接口调用都会进行 Session ID 验证了。每一次基于 WebSocket 的访问，在第一次调用接口时，都会进行 Session ID 验证。
+-   加入了 Session ID 验证机制，每一次 HTTP 接口调用都会进行 Session ID 验证了。每一次基于 WebSocket 的访问，在第一次调用接口时，都会进行 Session ID 验证。
 -   改进了用户自定义代码功能，原来的 `/user/codes` 接口将被 `/_server/user/uploadcodes` 接口替代。也就是说，现在的用户自定义代码功能是属于 Quick Server 自带的一个内部服务。`/user/codes` 接口在这一版本还可以使用，但不推荐，将在下一版本正式废弃。
 -   其他改进与bug修复：
-   -   修正了 Quick Server 中 http 库和 url 库的载入问题。
+   -   修正了 Quick Server 中 HTTP 库和 url 库的载入问题。
    -   在 `nginx.conf` 中添加了 DNS 服务器地址配置。
    -   为 Quick Server 新添加了一个脚本工具 `status\_quick\_server.sh` ，可以简单的查看 Quick Server 各进程状态。
-   -   增加了两个函数释放 MySql 以及 Redis 链接。现在每个 http 请求以及通过 WebSocket 的调用，在结束后都会主动释放连接。
+   -   增加了两个函数释放 MySql 以及 Redis 链接。现在每个 HTTP 请求以及通过 WebSocket 的调用，在结束后都会主动释放连接。
    -   `server/config.lua` 文件在安装后不再会是字节码的形式，而保留 lua 源码，方便用户配置。
    -   修正了 `functions.lua` 中 `urlencodeChar()` 函数的一个小错误，现在可以正常使用这一函数了。
    -   修改了 `tool/compile_bytes.sh` 中的 luajit 版本号。现在的 luajit 版本是 luajit-2.1.0-alpha ，对应于 OpenResty1.7.2 。
@@ -114,15 +114,15 @@
 
 ### 0.3.1
 -   现在，在用户自定义代码的目录结构中一定要有 `actions` 子目录。 
--   允许 http 的返回值除了 JSON 格式的表，还可以是一个字符串。
--   支持 http 接口的 uri 不区分大小写。
+-   允许 HTTP 的返回值除了 JSON 格式的表，还可以是一个字符串。
+-   支持 HTTP 接口的 uri 不区分大小写。
 
 ### 0.3.0
 -   用户自定义功能改进，支持更灵活的用户自定义代码结构，比如子目录。
 
 ### 0.2.0
 -   通过让用户自己上传 lua 代码的方式，支持用户自定义功能。
--   除了 WebSocket 之外，支持 http 协议调用功能接口。
+-   除了 WebSocket 之外，支持 HTTP 协议调用功能接口。
 -   除了使用 shell 脚本，用户还可以选择 Docker 这种新的安装方式。
 
 ### 0.1.0
