@@ -1,6 +1,6 @@
-# 用Docker部署Quick-Server
+# 用 Docker 部署 Quick Server
 
-##安装Docker
+## 安装 Docker
 
 在ubuntu上安装docker，可以参考 https://docs.docker.com/installation/ubuntulinux/
 
@@ -10,7 +10,7 @@ MacOS 请参考 https://docs.docker.com/installation/mac/
 
 > **注意** 强烈建议您在Linux环境配置Docker环境。对于Windows以及Mac OS操作系统，Docker是利用虚拟机(vm)进行支持的。
 
-##拉取Quick-Server镜像
+## 拉取 Quick Server 镜像
 
 ```shell
 docker pull chukong/quick-server
@@ -22,7 +22,7 @@ docker images
 ```
 可以获得拉取的镜像ID，是一串无规律的字符串，比如 e5d1037c5e99
 
-##建立容器运行镜像
+## 建立容器运行镜像
 
 需要注意的是在运行这个docker镜像的时候，应该把docker容器的端口与云服务器端口映射绑定。使用docker run 的 *-p* 参数。
 
@@ -34,7 +34,7 @@ docker run -p 115.28.86.110:9000:9000 -t -i e5d1037 /bin/bash
 上面命令的参数*-t* 和 *-i* 会使你运行shell进入到容器内部交互。
 > **注意** 更多细节可以使用 *docker run --help* 命令查看。
 
-##在容器内运行Quick-Server
+## 在容器内运行 Quick Server
 
 执行以下命令：
 
@@ -43,17 +43,17 @@ cd /opt
 ./start_quick_server.sh
 ```
 
-如果要停止运行Quick-Server，在/opt目录下执行 
+如果要停止运行 Quick Server ，在/opt目录下执行 
 ```shell
 ./stop_quick_server.sh
 ```
 
-##Hello World
+## Hello World
 
-这里将采用两种方式运行一个小的示例，让Quick-Server响应**hello_world**请求。
+这里将采用两种方式运行一个小的示例，让 Quick Server 响应**hello_world**请求。
 
-###1.用HTTP协议调用Quick-Server接口
-首先用户可以返回Quick-Server的源代码目录，实现一个简单的hellowrold。
+###1.用HTTP协议调用 Quick Server 接口
+首先用户可以返回 Quick Server 的源代码目录，实现一个简单的hellowrold。
 
 进入 *test/*目录：
 ```shell
@@ -65,7 +65,7 @@ cd test/
 sh ./user_login/local_test.sh
 ```
 
-> **注意** 更详细的获取session_id的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
+> **注意** 更详细的获取session_id的接口，请参考：[[Quick Server 获取 session_id]]
 
 接下来进入test目录下的**helloworld/**目录：
 ```shell
@@ -78,18 +78,18 @@ cd helloworld
 sh ./local_test.sh
 ```
 
-> **注意** 这个简单的测试脚本只包含一条curl语句，实际是访问了Quick-Server的**_server/helloword/sayhello**接口。
+> **注意** 这个简单的测试脚本只包含一条curl语句，实际是访问了 Quick Server 的**_server/helloword/sayhello**接口。
 
 应该就可以看到json形式的返回结果：
 ```json
 {"hello_world":"earth"}
 ```
 
-###2.用WebSocket的方式调用Quick-Server接口
+###2.用WebSocket的方式调用 Quick Server 接口
 
 与使用HTTP方式访问一样，需要先得到一个**session_id**，参见上面的说明。
 
-> **注意** 更详细的获取session_id的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
+> **注意** 更详细的获取session_id的接口，请参考：[[Quick Server 获取 session_id]]
 
 接下来一样进入test目录下的**helloworld/**目录：
 ```shell
@@ -105,11 +105,11 @@ WebSocket的方式，采用**json**作为数据交换协议。采用js写的一�
 }
 ```
 
-> **注意** 与HTTP利用**uri**进行接口的路由与定位不同，在这里，Quick-Server是利用了WebSocket的json格式的数据包中的一个字段**action**来进行接口的路由与定位的。
+> **注意** 与HTTP利用**uri**进行接口的路由与定位不同，在这里，Quick Server 是利用了WebSocket的json格式的数据包中的一个字段**action**来进行接口的路由与定位的。
 
-> **注意** WebSocket的封包格式当然也可以是除了**json**之外的其他格式，现在Quick-Server只支持**json**。
+> **注意** WebSocket的封包格式当然也可以是除了**json**之外的其他格式，现在 Quick Server 只支持**json**。
 
-然后可以使用一个浏览器打开**local_test.html**文件，点击SayHello按钮。一样可以看到Quick-Server返回的结果：
+然后可以使用一个浏览器打开**local_test.html**文件，点击SayHello按钮。一样可以看到 Quick Server 返回的结果：
 ```json
 {"hello_world":"earth"}
 ```
