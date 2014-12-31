@@ -16,11 +16,11 @@
 
 [[Quick Server 排行榜功能API]]
 
-[[Quick Server 用户部署并运行自定义代码]]
+[[Quick Server 用户部署并运行自定义代码API]]
 
-[[Quick Server 好友排行榜功能]]
+[[Quick Server 好友排行榜功能API]]
 
-[[Quick Server 简单聊天室功能]]
+[[Quick Server 简单聊天室功能API]]
 
 > **注意** 上述功能接口在访问的时候都需要带上session_id，用于客户端校验。获取session_id请参考：
 [[Quick Server 获取session_id]]
