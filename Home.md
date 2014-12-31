@@ -4,7 +4,7 @@
 
 [[关于 Quick Server]]
 
-[[Quick-Server的安装以及版本信息]]
+[[Quick Server的安装以及版本信息]]
 
 [[用Docker部署Quick-Server]]
 
@@ -12,15 +12,15 @@
 
 ### Quick-Server功能
 
-[[Quick-Server对象存储API]]
+[[Quick Server对象存储API]]
 
-[[Quick-Server排行榜功能API]]
+[[Quick Server排行榜功能API]]
 
-[[Quick-Server用户部署并运行自定义代码]]
+[[Quick Server用户部署并运行自定义代码]]
 
-[[Quick-Server好友排行榜功能]]
+[[Quick Server好友排行榜功能]]
 
-[[Quick-Server简单聊天室功能]]
+[[Quick Server简单聊天室功能]]
 
 > **注意** 上述功能接口在访问的时候都需要带上session_id，用于客户端校验。获取session_id请参考：
-[[Quick-Server获取session_id]]
+[[Quick Server获取session_id]]
