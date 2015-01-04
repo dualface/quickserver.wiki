@@ -1,7 +1,7 @@
-# 在Linux下通过脚本安装Quick-Server
+# 在 Linux下通过脚本安装 Quick Server
 
-##从Git获取源代码
-从github或者OSChina下载quick-server源码：
+## 从 Git 获取源代码
+从 github 或者 OSChina 下载 quick server源码：
 
 github:
 https://github.com/dualface/quickserver.git
