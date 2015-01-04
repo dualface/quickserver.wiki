@@ -53,7 +53,7 @@ cd /opt
 
 这里将采用两种方式运行一个小的示例，让 Quick Server 响应 `hello_world` 请求。
 
-### 用HTTP协议调用 Quick Server 接口
+### 用 HTTP 协议调用 Quick Server 接口
 首先用户可以返回 Quick Server 的源代码目录。
 
 进入 `test/` 目录：
