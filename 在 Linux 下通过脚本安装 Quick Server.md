@@ -48,7 +48,7 @@ sudo apt-get install mysql-server
 mysql -u root -p123456 < /home/ch/work/quick_server/conf/sql/pre_condition.sql
 ```
 
-`pre_condition.sql` 文件主要是创建了一个数据库和一个MySql的用户 (因此需要 root 用户来执行这个文件中的 Sql )， 在这里是 `test` ，密码是123456，用户可以根据自己情况修改。如果执行正确，不会有任何错误提示信息。
+`pre_condition.sql` 文件主要是创建了一个数据库和一个 MySql 的用户 (因此需要 root 用户来执行这个文件中的 Sql )， 在这里是 `test` ，密码是123456，用户可以根据自己情况修改。如果执行正确，不会有任何错误提示信息。
 
 接下来导入 `base.sql` ： 
 ```shell
@@ -93,7 +93,7 @@ cd test/
 sh ./user_login/local_test.sh
 ```
 
-> **注意** 更详细的获取 `session_id` 的接口，请参考：[Quick-Server获取session_id](https://github.com/dualface/quickserver/wiki/Quick-Server%E8%8E%B7%E5%8F%96session_id)
+> **注意** 更详细的获取 `session_id` 的接口，请参考：[[Quick Server 获取 session_id]]
 
 接下来进入 `test` 目录下的 `helloworld/` 目录：
 ```shell
@@ -123,7 +123,7 @@ sh ./local_test.sh
 cd helloworld
 ```
 
-WebSocket 的方式，采用 JSON 作为数据交换协议。采用 js 写的一个简单程序作为客户端。打开文件 `local_test.html` ，可以看到 JSON  格式的数据结构如下： 
+WebSocket 的方式，采用 JSON 作为数据交换协议。采用 js 写的一个简单程序作为客户端。打开文件 `local_test.html` ，可以看到 JSON 格式的数据结构如下： 
 ```JSON
 {
         "action": "HelloWorld.sayhello", 
