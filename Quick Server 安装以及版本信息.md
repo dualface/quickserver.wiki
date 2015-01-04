@@ -21,9 +21,9 @@
 
 2.  在源码根目录下运行脚本 `install_ubuntu.sh` 或者 `install_centos.sh` 。
 
-> **注意** 采用脚本安装方式，请自行在 `Linux` 环境下安装 `MySql`。
+> **注意** 采用脚本安装方式，请自行在 Linux 环境下安装 `MySql`。
 
-> **注意** 该脚本依赖于 `dpkg` 包管理或者 `yum` 包管理，目前只支持 `Ubuntu` 以及 `CentOS` 环境。由于 `Debian` 也是采用 `dpkg` 包管理，理论支持 `Debian`，未作测试。
+> **注意** 该脚本依赖于 `dpkg` 包管理或者 `yum` 包管理，目前只支持 Ubuntu 以及 CentOS 环境。由于 Debian 也是采用 `dpkg` 包管理，理论支持 Debian，未作测试。
 > **注意** 更加详细的内容请参考: [[在 Linux 下通过脚本安装 Quick Server]]
 
 ## 版本日志
