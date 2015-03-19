@@ -1,6 +1,8 @@
-## 欢迎使用Quick Server， 这里是Quick Server中文Wiki!
+## 欢迎使用 Quick Server， 这里是 Quick Server 中文 Wiki
 
-### Get Started!
+<br />
+
+### Get Started
 
 [[关于 Quick Server]]
 
@@ -9,6 +11,8 @@
 [[用 Docker 部署 Quick Server]]
 
 [[在 Linux 下通过脚本安装 Quick Server]]
+
+<br />
 
 ### Quick Server 功能
 
@@ -24,3 +28,9 @@
 
 > **注意** 上述功能接口在访问的时候都需要带上session_id，用于客户端校验。获取session_id请参考：
 [[Quick Server 获取 session_id]]
+
+<br />
+
+### 内部设计
+
+[[Job 接口]]
